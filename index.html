@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Bank ATM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1f3a, #1a3a5a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .atm-container {
+            width: 100%;
+            max-width: 800px;
+            background: #0a1f3a;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 2px solid #1e3a5f;
+        }
+
+        .header {
+            background: linear-gradient(to right, #0d2b4e, #1a3a5a);
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #2c5282;
+        }
+
+        .logo {
+            font-size: 50px;
+            margin-right: 20px;
+        }
+
+        .bank-info {
+            flex-grow: 1;
+        }
+
+        .bank-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .bank-subtitle {
+            font-size: 18px;
+            color: #4fc3f7;
+        }
+
+        .balance {
+            background: #0d4d1e;
+            color: #81c784;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .form-container {
+            padding: 40px;
+            background: #1e3a5f;
+            margin: 20px;
+            border-radius: 15px;
+            border: 1px solid #2c5282;
+        }
+
+        .form-title {
+            color: white;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            color: #e0e0e0;
+            font-size: 18px;
+            width: 250px;
+            text-align: left;
+        }
+
+        .input-field {
+            flex-grow: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2c3e50;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #4fc3f7;
+        }
+
+        .quick-withdrawal {
+            margin-top: 30px;
+        }
+
+        .quick-title {
+            color: #e0e0e0;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .quick-btn {
+            flex: 1;
+            padding: 15px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .withdraw-btn {
+            padding: 18px 40px;
+            background: linear-gradient(to right, #00c853, #00e676);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .withdraw-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+        }
+
+        .cancel-btn {
+            padding: 12px 30px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #d32f2f;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background: #1b5e20;
+            color: #81c784;
+            display: block;
+        }
+
+        .error {
+            background: #b71c1c;
+            color: #ef9a9a;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="atm-container">
+        <div class="header">
+            <div class="logo">🏦</div>
+            <div class="bank-info">
+                <div class="bank-name">National Bank</div>
+                <div class="bank-subtitle">Automated Teller Machine</div>
+            </div>
+            <div class="balance">Available Balance: $<span id="balance">5000</span></div>
+        </div>
+        
+        <div class="form-container">
+            <div class="form-title">Cash Withdrawal</div>
+            
+            <div class="input-group">
+                <label class="input-label">Enter Your Name:</label>
+                <input type="text" class="input-field" id="name" placeholder="Your full name">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Enter Your Account PIN:</label>
+                <input type="password" class="input-field" id="pin" placeholder="4-digit PIN" maxlength="4">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Enter Your Account Name:</label>
+                <input type="text" class="input-field" id="account" placeholder="Account name">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Enter Amount to Withdraw:</label>
+                <input type="number" class="input-field" id="amount" placeholder="Amount in dollars">
+            </div>
+            
+            <div class="quick-withdrawal">
+                <div class="quick-title">Quick Withdrawal</div>
+                <div class="quick-buttons">
+                    <button class="quick-btn" data-amount="100">$100</button>
+                    <button class="quick-btn" data-amount="200">$200</button>
+                    <button class="quick-btn" data-amount="500">$500</button>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="withdraw-btn" id="withdrawBtn">PROCEED WITH WITHDRAWAL</button>
+                <button class="cancel-btn" id="cancelBtn">CANCEL TRANSACTION</button>
+            </div>
+            
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('name');
+        const pinInput = document.getElementById('pin');
+        const accountInput = document.getElementById('account');
+        const amountInput = document.getElementById('amount');
+        const balanceElement = document.getElementById('balance');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const messageElement = document.getElementById('message');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+        
+        let balance = 5000;
+        
+        quickButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const amount = button.getAttribute('data-amount');
+                amountInput.value = amount;
+            });
+        });
+        
+        withdrawBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            const pin = pinInput.value.trim();
+            const account = accountInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+            
+            messageElement.style.display = 'none';
+            messageElement.className = 'message';
+            
+            if (!name || !pin || !account || !amount) {
+                showMessage('Please fill in all fields!', 'error');
+                return;
+            }
+            
+            if (pin.length !== 4 || isNaN(pin)) {
+                showMessage('PIN must be 4 digits!', 'error');
+                return;
+            }
+            
+            if (isNaN(amount) || amount <= 0) {
+                showMessage('Please enter a valid amount!', 'error');
+                return;
+            }
+            
+            if (amount > balance) {
+                showMessage('Insufficient funds!', 'error');
+                return;
+            }
+            
+            balance -= amount;
+            balanceElement.textContent = balance;
+            
+            showMessage(`Withdrawal of $${amount} processed successfully! Your new balance is $${balance}.`, 'success');
+            
+            nameInput.value = '';
+            pinInput.value = '';
+            accountInput.value = '';
+            amountInput.value = '';
+        });
+        
+        cancelBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to cancel this transaction?')) {
+                nameInput.value = '';
+                pinInput.value = '';
+                accountInput.value = '';
+                amountInput.value = '';
+                messageElement.style.display = 'none';
+            }
+        });
+        
+        function showMessage(text, type) {
+            messageElement.textContent = text;
+            messageElement.className = `message ${type}`;
+            messageElement.style.display = 'block';
+        }
+    </script>
+</body>
+                  </html>
